@@ -44,6 +44,7 @@ export * from "./print/prepPrintEngine.ts";
 export * from "./qa/visualQaCritic.ts";
 export * from "./qa/hybridVisualCritic.ts";
 export * from "./qa/twoTierRepair.ts";
+export * from "./qa/attentionScanpath.ts";
 export * from "./compiler/svgCompiler.ts";
 export * from "./compiler/chromiumRenderer.ts";
 export * from "./layout/chromiumFinishArchetypes.ts";
