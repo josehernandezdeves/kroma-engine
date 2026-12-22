@@ -11,6 +11,11 @@ import { ensureReadableForeground, hexToOklch, oklchToHex } from "../color/color
 import type { BrandDNA } from "../contracts/brand.ts";
 import type { CanvasFormatId, SceneGraph, SceneNode } from "../contracts/scene.ts";
 import { extractProductCutout, type CutoutResult } from "../image/cutoutEngine.ts";
+import {
+  applyStudioRelighting,
+  getLightVectors,
+  type StudioLightingConfig,
+} from "../image/relightingEngine.ts";
 import { buildBcvStamp, formatDualPrice } from "../pricing/bcvPricing.ts";
 import { fitTextNode } from "../typography/typographyEngine.ts";
 import { FORMAT_PROFILES } from "./layoutSolver.ts";
@@ -38,6 +43,10 @@ export function buildTextBehindSubjectPoster(params: {
   cutoutTolerance?: number;
   /** Rotación sutil opcional del producto (ej. -8° para zapatillas deportivas) */
   subjectRotationDeg?: number;
+  /** Iluminación de estudio direccional configurable y color de luz (v1.9) */
+  studioLighting?: StudioLightingConfig;
+  /** Polaridad del ciclorama de estudio ("light" o "dark" para luces de color dramáticas) */
+  studioPolarity?: "light" | "dark";
   workDir: string;
 }): CutoutPosterResult {
   const format = params.format ?? "ig_post_portrait";
@@ -57,18 +66,44 @@ export function buildTextBehindSubjectPoster(params: {
     shadowOpacity: 0.44,
   });
 
-  // Paleta ciclorama de estudio derivada de la marca
-  const primLch = hexToOklch(brand.palette.primary);
-  const bgBase = oklchToHex({ l: 0.945, c: 0.016, h: primLch.h });
-  const bgCenter = oklchToHex({ l: 0.985, c: 0.008, h: primLch.h });
-  const ink = ensureReadableForeground("#141210", bgBase, 88).color;
-  const muted = ensureReadableForeground("#5a534a", bgBase, 55).color;
-  const giantColor = ensureReadableForeground(brand.palette.primary, bgBase, 56).color;
-  const badgeBg = oklchToHex({
-    l: 0.16,
-    c: Math.min(0.03, primLch.c * 0.35),
-    h: primLch.h,
-  });
+  // 1.5 Si se especificó iluminación direccional de estudio (v1.9), re-iluminar el sujeto recortado
+  let subjectSrc = cutout.cutoutPngPath;
+  let shadowDx = 18;
+  let shadowDy = 26;
+  if (params.studioLighting) {
+    const relitPath = join(
+      params.workDir,
+      `${brand.brandId}_tbs_relit_${params.studioLighting.direction}_${params.studioLighting.lightHex.replace("#", "")}.png`
+    );
+    subjectSrc = applyStudioRelighting({
+      cutoutPngPath: cutout.cutoutPngPath,
+      outRelitPngPath: relitPath,
+      lighting: params.studioLighting,
+    });
+    const lv = getLightVectors(params.studioLighting.direction);
+    shadowDx = lv.shadowDx;
+    shadowDy = lv.shadowDy;
+  }
+
+  // Paleta ciclorama de estudio derivada de la marca (soporta estudio claro y oscuro dramático)
+  const isDarkStudio = params.studioPolarity === "dark";
+  const primLch = hexToOklch(params.studioLighting?.lightHex ?? brand.palette.primary);
+  const bgBase = isDarkStudio
+    ? oklchToHex({ l: 0.13, c: 0.018, h: primLch.h })
+    : oklchToHex({ l: 0.945, c: 0.016, h: primLch.h });
+  const bgCenter = isDarkStudio
+    ? oklchToHex({ l: 0.24, c: 0.06, h: primLch.h })
+    : oklchToHex({ l: 0.985, c: 0.008, h: primLch.h });
+  const ink = ensureReadableForeground(isDarkStudio ? "#faf9f5" : "#141210", bgBase, 85).color;
+  const muted = ensureReadableForeground(isDarkStudio ? "#cfc8be" : "#5a534a", bgBase, 55).color;
+  const giantColor = ensureReadableForeground(
+    params.studioLighting?.lightHex ?? brand.palette.primary,
+    bgBase,
+    56
+  ).color;
+  const badgeBg = isDarkStudio
+    ? oklchToHex({ l: Math.min(0.42, Math.max(0.28, primLch.l)), c: Math.min(0.15, primLch.c), h: primLch.h })
+    : oklchToHex({ l: 0.16, c: Math.min(0.03, primLch.c * 0.35), h: primLch.h });
   const badgeFg = ensureReadableForeground("#faf9f5", badgeBg, 80).color;
 
   // Dimensionar producto manteniendo proporción exacta dentro del centro del lienzo
@@ -84,12 +119,12 @@ export function buildTextBehindSubjectPoster(params: {
   const subX = Math.round((width - subW) / 2);
   const subY = Math.round(height * 0.44 - subH / 2);
 
-  // Sombra proyectada con el padding del blur
+  // Sombra proyectada con el padding del blur y desplazamiento opuesto a la fuente de luz
   const shPadRatio = 0.12;
   const shW = Math.round(subW * (1 + shPadRatio * 2));
   const shH = Math.round(subH * (1 + shPadRatio * 2));
-  const shX = subX - Math.round(subW * shPadRatio) + 18;
-  const shY = subY - Math.round(subH * shPadRatio) + 26;
+  const shX = subX - Math.round(subW * shPadRatio) + shadowDx;
+  const shY = subY - Math.round(subH * shPadRatio) + shadowDy;
 
   const nodes: SceneNode[] = [
     // Capa 1: Fondo ciclorama de estudio con luz radial suave
@@ -215,7 +250,7 @@ export function buildTextBehindSubjectPoster(params: {
       rect: { x: shX, y: shY, w: shW, h: shH },
     },
 
-    // Capa 5 (PRIMER PLANO): Producto recortado nítido delante de las letras (zIndex = 8)
+    // Capa 5 (PRIMER PLANO): Producto recortado (y re-iluminado si aplica) nítido delante de las letras (zIndex = 8)
     {
       id: "tbs_subject_cutout",
       type: "image",
@@ -223,7 +258,7 @@ export function buildTextBehindSubjectPoster(params: {
       priority: 5,
       zIndex: 8,
       assetId: "tbs_subject_cutout",
-      src: cutout.cutoutPngPath,
+      src: subjectSrc,
       fit: "contain",
       focalPoint: { x: 0.5, y: 0.5 },
       cutoutApplied: true,
@@ -399,7 +434,7 @@ export function buildTextBehindSubjectPoster(params: {
       brandVersion: brand.version,
       layoutId: "cutout_text_behind_subject",
       format,
-      polarity: "light",
+      polarity: isDarkStudio ? "dark" : "light",
       seed: 1601,
       artboard: {
         width,
