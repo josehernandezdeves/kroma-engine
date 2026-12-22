@@ -1,7 +1,7 @@
 /**
- * Kroma Prisma Engine (v2.5) — Golden Regression & Production Certification Suite
+ * Kroma Prisma Engine (v2.9) — Golden Regression & Production Certification Suite
  * Ejecuta pruebas automatizadas deterministas sobre TODOS los subsistemas clave
- * desde v0.1 hasta v2.5 para garantizar 0 regresiones antes de producción.
+ * desde v0.1 hasta v2.9 (incluyendo Repertoire Atlas 40 & Combinatorial Engine) para garantizar 0 regresiones.
  */
 
 import assert from "node:assert/strict";
@@ -24,6 +24,10 @@ import { updateSceneBcvRate } from "../pricing/bcvReRender.ts";
 import { formatLatamPrice } from "../pricing/latamCurrency.ts";
 import { auditAntiAiCliche, sanitizeAntiAiCliche } from "../qa/hybridVisualCritic.ts";
 import { auditSceneQA, autoRepairScene } from "../qa/visualQaCritic.ts";
+import { buildRepertoireDesign } from "../repertoire/combinatorialBlueprintEngine.ts";
+import { computeModularTypeScale, goldenSplit } from "../repertoire/designTheoryVault.ts";
+import { buildStudioOrnaments } from "../repertoire/ornamentLibrary.ts";
+import { STYLE_ATLAS_40, type LayoutBlueprintId } from "../repertoire/styleAtlas.ts";
 import { buildBrandedQrSvgInline } from "../vectors/qrGenerator.ts";
 
 const testBrand: BrandDNA = {
@@ -359,10 +363,79 @@ const tests: TestCase[] = [
       assert.ok(w > 1.0);
     },
   },
+  {
+    name: "19. Style Atlas 40 cubre 40 estilos únicos, 8 blueprints y 5 sistemas de precio",
+    fn: () => {
+      assert.equal(STYLE_ATLAS_40.length, 40);
+      const ids = new Set(STYLE_ATLAS_40.map((s) => s.id));
+      assert.equal(ids.size, 40);
+      const bps = new Set(STYLE_ATLAS_40.map((s) => s.defaultBlueprint));
+      const prices = new Set(STYLE_ATLAS_40.map((s) => s.defaultPriceStyle));
+      assert.equal(bps.size, 8);
+      assert.equal(prices.size, 5);
+    },
+  },
+  {
+    name: "20. Design Theory Vault (Proporción Áurea φ + Escala Modular) & Ornament Library",
+    fn: () => {
+      const split = goldenSplit({ x: 0, y: 0, w: 1000, h: 1000 }, "vertical", 20, false);
+      assert.ok(split.primary.h > 590 && split.primary.h < 630);
+      assert.equal(split.primary.h + split.secondary.h + 20, 1000);
+      const scale = computeModularTypeScale(16, "golden_section");
+      assert.ok(scale.display > scale.head && scale.head > scale.subhead && scale.subhead > scale.body);
+      const orns = buildStudioOrnaments({
+        kind: "art_deco_double_frame",
+        idPrefix: "g_orn",
+        width: 1080,
+        height: 1350,
+        safeZone: { top: 64, right: 64, bottom: 64, left: 64 },
+        ink: "#faf7f2",
+        accent: "#d4a65a",
+        muted: "#b8b0a4",
+      });
+      assert.ok(orns.length >= 2);
+    },
+  },
+  {
+    name: "21. Combinatorial Blueprint Engine aprueba 100/100 QA en los 8 blueprints",
+    fn: () => {
+      const blueprints: LayoutBlueprintId[] = [
+        "full_bleed_editorial",
+        "golden_top_photo",
+        "split_vertical_55_45",
+        "arch_window_frame",
+        "circular_medallion_stage",
+        "polaroid_editorial_card",
+        "dual_photo_diptych",
+        "typographic_monument",
+      ];
+      for (const bp of blueprints) {
+        const scene = buildRepertoireDesign({
+          brand: testBrand,
+          styleId: "basel_hofmann",
+          blueprint: bp,
+          format: "ig_post_portrait",
+          kicker: "JUEVES NIKKEI",
+          headline: "Noche de sushi & coctelería",
+          subheadline: "Omakase de autor en Las Mercedes",
+          priceUsd: 16,
+          bcvRate: 61.2,
+          bcvDate: "22/12/2026",
+          photoPath: path.resolve("assets/stock/sushi.jpg"),
+          secondaryPhotoPath: path.resolve("assets/stock/cocktail.jpg"),
+          workDir: path.resolve("out/_golden_tmp"),
+        });
+        const rep = autoRepairScene(scene);
+        assert.equal(rep.report.score, 100, `Falló blueprint=${bp}: score=${rep.report.score}`);
+        assert.equal(rep.report.metrics.collisionCount, 0);
+        assert.equal(rep.report.metrics.safeZoneViolations, 0);
+      }
+    },
+  },
 ];
 
 let passed = 0;
-console.log("=== Kroma Prisma Engine v2.5 — Golden Regression & Certification Suite ===\n");
+console.log("=== Kroma Prisma Engine v2.9 — Golden Regression & Certification Suite ===\n");
 for (const t of tests) {
   try {
     t.fn();
@@ -378,4 +451,4 @@ console.log(`\nResultado Golden Suite: ${passed}/${tests.length} pruebas aprobad
 if (passed !== tests.length) {
   process.exit(1);
 }
-console.log("🏆 CERTIFICACIÓN PRODUCTION GRADE v2.5 APROBADA AL 100%.");
+console.log("🏆 CERTIFICACIÓN PRODUCTION GRADE v2.9 REPERTOIRE EDITION APROBADA AL 100%.");

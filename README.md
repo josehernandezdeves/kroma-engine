@@ -1,4 +1,4 @@
-# Kroma Prisma Engine (`v2.5` Production Grade)
+# Kroma Prisma Engine (`v2.9` Repertoire Edition)
 
 > **Motor determinista de diseño gráfico, identidad de marca, preprensa CMYK y video vertical 9:16**, construido en TypeScript nativo (cero dependencias npm en runtime) y diseñado para que una IA **orqueste herramientas matemáticas verificables** en lugar de adivinar píxeles.
 
@@ -128,7 +128,14 @@ Más de **40 arquetipos y sistemas verificados a `100/100` QA**:
 - **`src/mockups/contextMockupEngine.ts` (`v2.2`):** mockups fotorrealistas en contexto 3D (*iPhone Instagram*, *Menú 3D sobre mesa de madera*, *Marco de galería con cristal*).
 - **`src/motion/multiSceneReelDirector.ts` (`v2.3`):** Reels verticales 9:16 multi-escena en MP4 H.264 con transiciones (*slide-up*, *cross-fade*) y contador numérico cinético animado.
 - **`src/pricing/latamCurrency.ts` + `src/i18n/seasonalCampaigns.ts` (`v2.4`):** **10 monedas** (`VES`, `USD`, `EUR`, `COP`, `MXN`, `ARS`, `CLP`, `PEN`, `DOP`, `BRL`) + campañas estacionales en **`ES / EN / PT`**.
-- **`src/tests/goldenRegressionSuite.ts` (`v2.5`):** suite de certificación automatizada (**18/18 pruebas aprobadas**).
+- **`src/tests/goldenRegressionSuite.ts` (`v2.5` → `v2.9`):** suite de certificación automatizada (**21/21 pruebas aprobadas**).
+
+### 3.17 Bóveda de Teoría de Diseño, Atlas de 40 Estilos & Motor Combinatorio (`v2.6` → `v2.9`)
+- **`src/repertoire/designTheoryVault.ts` (`v2.6`):** fórmulas matemáticas exactas de diseño clásico y moderno — Proporción Áurea ($\varphi = 1.618$), Canon de Van de Graaf, Regla de Tercios / Power Points, Grillas Modulares Suizas Müller-Brockmann (4/6/8/12 columnas), Escalas Tipográficas Modulares, Espaciado Gestalt y Regla 60-30-10.
+- **`src/repertoire/styleAtlas.ts` (`v2.6`):** **Atlas de 40 movimientos históricos y contemporáneos** con referencias de estudios y maestros reales (*Escuela de Basilea, Nueva Ola Suiza, De Stijl, Constructivismo Ruso, Cartelismo Cubano, Modernismo Brasileño, Minimalismo Japonés Ma, Gráfica Pop Tanaka, Quiet Luxury Aesop, Industrial Braun/TE, Streetwear Off-White, Deportivo Nike/Strava, Café Nórdico, Art Nouveau Botánico, Pop Art Halftone, Neo-Brutalismo, Mid-Century Palm Springs, Kinfolk/Vogue, Risograph Zine, Mediterráneo, Art Deco Gatsby, Cinetismo Venezolano Cruz-Diez, Bauhaus Dessau, Blue Note Vinyl, Barbería Heritage, Bodegón Craft, Resort Caribeño, Motorsport Telemetry, Berlin Techno Club, Patisserie Francesa, Dermocosmética Suiza, Alta Relojería, Moda Escandinava, etc.*).
+- **`src/repertoire/ornamentLibrary.ts` (`v2.8`):** **18 familias paramétricas de micro-ornamentos de estudio** (`swiss_grid_lines`, `corner_crop_brackets`, `bauhaus_corner_blocks`, `art_deco_double_frame`, `art_nouveau_filigree`, `destijl_mondrian_bars`, `japanese_hanko_seal`, `tech_crosshairs`, `editorial_barcode`, `kinetic_stripes_top`, `halftone_corner_dots`, `streetwear_hazard_bar`, `botanical_diamond_rule`, `midcentury_starbursts`, `ticket_perforation_line`, etc.).
+- **`src/repertoire/combinatorialBlueprintEngine.ts` (`v2.7` → `v2.9`):** motor combinatorio de **40 Estilos × 8 Arquitecturas Visuales (`full_bleed_editorial`, `golden_top_photo`, `split_vertical_55_45`, `arch_window_frame`, `circular_medallion_stage`, `polaroid_editorial_card`, `dual_photo_diptych`, `typographic_monument`) × 5 Sistemas de Precio = 1,600+ variaciones deterministas** auditadas a `100/100` QA.
+- **12 Packs Curados de Rubros LatAm (`demo-v29-repertoire-massive.ts`):** *Barbería Heritage, Gimnasio High-Intensity, Bodegón & Licorería, Hotel Boutique Caribeño, Tecnología & Audio Pro, Club/DJ Events, Academia & Masterclass, Automotriz & Detailing, Pastelería Francesa, Dermocosmética Clínica, Alta Relojería/Joyería y Moda Editorial*.
 
 ---
 
@@ -207,6 +214,12 @@ node src/demo-v23-motion-v2.ts
 
 # v2.4 + v2.5 — Multi-Moneda LatAm (10 monedas) + Multi-Idioma ES/EN/PT + Live JSON-Patch Protocol
 node src/demo-v24-v25-latam-production.ts
+
+# v2.6 -> v2.9 — Repertoire Edition: Mosaico 24 Variaciones del Mismo Brief + Mosaico 12 Rubros LatAm (36/36 a 100/100 QA)
+node src/demo-v29-repertoire-massive.ts
+
+# Suite de Certificación Golden Regression (21/21 pruebas)
+node src/tests/goldenRegressionSuite.ts
 
 # v2.5 — Golden Regression & Production Certification Suite (18 pruebas deterministas)
 node src/tests/goldenRegressionSuite.ts

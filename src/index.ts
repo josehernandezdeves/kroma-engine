@@ -58,3 +58,7 @@ export * from "./os/brandMemoryGraph.ts";
 export * from "./os/renderCacheTelemetry.ts";
 export * from "./os/prismaSdk.ts";
 export * from "./os/livePatchProtocol.ts";
+export * from "./repertoire/designTheoryVault.ts";
+export * from "./repertoire/ornamentLibrary.ts";
+export * from "./repertoire/styleAtlas.ts";
+export * from "./repertoire/combinatorialBlueprintEngine.ts";
