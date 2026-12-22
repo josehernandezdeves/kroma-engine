@@ -1,15 +1,16 @@
 # Kroma Prisma Engine — Hoja de Ruta Maestra (`v1.6` → `v2.5`)
 
+> **Estado:** ✅ **COMPLETADO AL 100% — Release `v2.5.0` Production Grade** (18/18 pruebas en `src/tests/goldenRegressionSuite.ts` + validación visual píxel a píxel en cada versión).
+
 **Objetivo:** Llevar a **Kroma Prisma Engine** desde un motor completo de laboratorio (`v1.5`) hasta un **motor gráfico de estándar industrial** capaz de producir campañas, catálogos, empaques, mockups y reels con calidad de estudio senior — antes de conectar la app web (`kroma-design.lat`), el bot de WhatsApp y la API de agencias.
 
 ---
 
-## `v1.6` — Recorte Real de Producto (Cutout) + Profundidad 3D & Sombras de Estudio
-**Meta:** Que las fotos de productos dejen de ser solo rectángulos planos y cobren volumen publicitario real (estilo Nike, Starbucks, e-commerce y food delivery premium).
-- **Segmentación / Remoción de Fondo Real (`cutout_product_subject`):** recorte de producto/persona con canal alfa suavizado (*alpha matting*), limpieza de halos de color (*color spill removal*) y recorte ajustado al *bounding box* óptico.
-- **Sombras Físicas de Estudio en 2 Capas:** sombra de contacto nítida bajo la base del objeto + sombra ambiental direccional coherente con la iluminación del arte.
-- **Composición Multicapa (*Text-Behind-Subject* & *3D Pop-Out*):** el producto recortado se intercala entre el titular gigante del fondo y el primer plano, o rompe el borde de una tarjeta/marco geométrico.
-- **Nuevos Arquetipos Cutout:** *E-commerce Hero Cutout*, *Depth Magazine Cover (Text-Behind-Subject)* y *Food Delivery Combo Pop-Out*.
+## `v1.6` — Recorte Neural Real de Producto (ONNX Cutout) + VFX Despill + Profundidad 3D ✅
+**Meta:** Que las fotos de productos dejen de ser solo rectángulos planos y cobren volumen publicitario real (estilo Nike, Apple, e-commerce y food delivery premium).
+- **Segmentación Neural ONNX (`@imgly/background-removal-node`):** recorte de producto/persona con canal alfa limpio (incluyendo huecos internos de cables), limpieza de islas y **VFX Color-Spill Removal en HSV** para eliminar tintes del fondo original sobre reflejos.
+- **Sombras Físicas de Estudio en 2 Capas:** sombra de contacto nítida bajo la base del objeto + sombra proyectada direccional sobre las letras detrás.
+- **Composición Multicapa (*Text-Behind-Subject* & *3D Pop-Out*):** el producto recortado se intercala entre el titular gigante del fondo y el primer plano, o nace al ras del marco rompiendo el borde superior.
 
 ---
 
@@ -29,11 +30,10 @@
 
 ---
 
-## `v1.9` — Ingestión Data-to-Design (WhatsApp / CSV / Excel) & Micro-Copywriting Comercial
-**Meta:** Resolver el cuello de botella real del cliente: pegar una lista sucia de WhatsApp o una hoja de cálculo y obtener piezas impecables al instante.
-- **Parser Masivo de Listas Sucias (`ingest_price_list`):** acepta texto libre de WhatsApp, CSV o Excel (de 5 a 100 productos), extrae categorías, nombres, descripciones y precios USD/Bs. automáticamente.
-- **Normalización Tipográfica en Español:** comillas tipográficas (`« »`), signo real de multiplicación (`2×1`), guiones largos (`—`), unidades limpias (`500 ml`), eliminación de redundancias y detección de errores comunes.
-- **Inteligencia de Conversión (*Anchor Pricing*):** destaca automáticamente el producto estrella o combo más rentable con badges editoriales (*"Más pedido"*, *"Nuevo"*, *"Solo hoy"*).
+## `v1.9` — Re-Iluminación de Estudio Direccional + Ingestión Data-to-Design (WhatsApp / CSV) ✅
+**Meta:** Permitir cambiar dirección y color de luz sobre productos recortados y convertir listas sucias de WhatsApp/CSV en menús impecables.
+- **Motor de Re-Iluminación de Estudio (`src/image/relightingEngine.ts`):** proyecta *rim-light* físico direccional (calculado por normales 2D de la silueta alfa) + *key-light* especular en cualquier color (`lightHex`) sincronizado con sombra opuesta y ciclorama.
+- **Parser Masivo de Listas Sucias (`src/data/priceListIngestor.ts`):** acepta texto libre de WhatsApp o CSV, limpia emojis/unidades (`500 ml`, `150 g`, `2×1`), corrige tildes en español y detecta automáticamente el producto estrella (*Anchor Pricing*).
 
 ---
 

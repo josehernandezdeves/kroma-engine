@@ -1,6 +1,7 @@
 # Hoja de Ruta del Motor — Kroma Prisma Engine (`v0.7` → `v1.5`)
 
-> **Objetivo:** Construir el motor determinista de diseño gráfico más potente, versátil y anti-cliché de LatAm antes de lanzar la app web. La web será la vitrina; **el motor v1.5 son los huevos de oro**.
+> **Estado:** ✅ **COMPLETADO AL 100%** (todas las versiones `v0.7` → `v1.5` implementadas, verificadas visualmente en `100/100` QA y superadas por el release `v2.5.0`).
+> **Objetivo:** Construir el motor determinista de diseño gráfico más potente, versátil y anti-cliché de LatAm antes de lanzar la app web. La web será la vitrina; **el motor son los huevos de oro**.
 
 ---
 

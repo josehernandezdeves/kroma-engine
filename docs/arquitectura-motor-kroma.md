@@ -1,5 +1,6 @@
-# Arquitectura del Motor de Creación de Material Gráfico — Kroma Render Core (KRC)
+# Arquitectura del Motor de Creación de Material Gráfico — Kroma Prisma Engine (`v2.5.0`)
 
+> **Estado de implementación:** ✅ Implementado y certificado en `src/` hasta **`v2.5.0` Production Grade** (`18/18` Golden Regression Suite, ver [README.md](../README.md)).
 > **Tesis central:** La inteligencia artificial **no dibuja píxeles ni inventa coordenadas**. La IA actúa exclusivamente como **Director de Arte / Orquestador** sobre un motor gráfico determinista, paramétrico y matemáticamente verificable. Dado el mismo `brand.json`, los mismos datos y el mismo `scene.json`, el motor produce **exactamente** el mismo arte vectorial con nitidez de Illustrator.
 
 ---

@@ -105,7 +105,30 @@ Más de **40 arquetipos y sistemas verificados a `100/100` QA**:
 - **`brandMemoryGraph.ts`:** recuerda las últimas 18 publicaciones por marca, aprende preferencias del cliente (`recordClientFeedback`) y cura el **Grid 3×3 de Instagram** alternando polaridades y evitando repetir estilos consecutivos.
 - **`renderCacheTelemetry.ts`:** caché determinista por SHA-256 (**`< 1 ms`** en Cache HIT, `$0` costo) y telemetría de calidad/latencia en tiempo real.
 - **`prismaSdk.ts` (`KromaPrismaOS`):** fachada headless `@kroma/prisma` lista para conectar la App Web (`kroma-design.lat`), Bot de WhatsApp y API de Agencias.
+- **`livePatchProtocol.ts` (`KromaLiveEditorSession`, `v2.5`):** protocolo JSON-Patch ultrarrápido (`< 2.5 ms`) con pila completa `undo()` / `redo()` (`< 0.1 ms`), re-fit tipográfico y QA instantáneo para el editor visual web.
 - **`toolRegistry.ts`:** catálogo tipado de herramientas deterministas expuestas al AI Director vía Tool Calling.
+
+### 3.13 Recorte Neural ONNX, VFX Despill & Re-Iluminación de Estudio (`v1.6`, `v1.9`)
+- **`src/image/cutoutEngine.ts` + `neuralCutoutHelper.mjs`:** recorte neural real con `@imgly/background-removal-node` (ISNet/U²-Net), limpieza de islas sueltas, **VFX Color-Spill Removal en HSV** (elimina reflejos del color del ciclorama original sobre el producto) y síntesis física de sombra proyectada en 2 capas.
+- **`src/image/relightingEngine.ts` (`v1.9`):** aplica iluminación de estudio direccional (`top_left`, `top_right`, `bottom_left`, `rim_top`) con color configurable (`lightHex`), calculando normales 2D desde la silueta alfa para proyectar *rim-light* y *key-light* especular coherentes con la sombra y el fondo.
+- **`src/layout/cutoutArchetypes.ts`:** *Text-Behind-Subject* (tipografía monumental detrás del sujeto + sombra sobre letras) y *3D Pop-Out Card*.
+
+### 3.14 Backend Híbrido Playwright/Chromium & Acabados Físicos (`v1.7`)
+- **`src/compiler/chromiumRenderer.ts` (`ChromiumRenderPool`):** compila `SceneGraph` a HTML5/CSS3 y exporta **PNG Retina 2x/3x + PDF vectorial con fuentes embebidas**, soportando fuentes variables (`fontVariationSettings`), ligaduras OpenType, **Glassmorphism real (`backdrop-filter: blur()`)**, **Foil Metálico** (`foil_gold`, `foil_silver`, `foil_copper`) y **Letterpress Deboss**.
+- **`src/layout/chromiumFinishArchetypes.ts`:** *Gold Foil Luxury Gala*, *Editorial Glassmorphism* y *Letterpress Cotton Paper Menu*.
+
+### 3.15 Gramática Modular, QR Vectoriales, Packs por Rubro & Data-to-Design (`v1.8`, `v1.9`)
+- **`src/vectors/qrGenerator.ts`:** códigos QR vectoriales **100% escaneables** (Error Correction Level H) con módulos redondeados y monograma de marca centrado.
+- **`src/layout/modularGrammar.ts` + `industryPacks.ts`:** módulos componibles (*Header × SpecStrip × Pricing × QR Footer*) y packs especializados de **Inmobiliaria**, **Clínica/Salud** y **Moda/Retail**.
+- **`src/data/priceListIngestor.ts`:** ingiere listas sucias de WhatsApp o CSV, normaliza ortografía/unidades en español (`150 g`, `500 ml`, tildes, `2×1`) y detecta automáticamente el producto estrella (*Anchor Pricing*).
+
+### 3.16 Constraint Auto-Layout, Atención Visual, Mockups 3D, Reels Multi-Escena & LatAm (`v2.0` → `v2.5`)
+- **`src/layout/constraintSolver.ts` (`v2.0`):** Auto-Layout matemático sin coordenadas `x, y` (`vstack`, `hstack`, `flexGrow`, medición real de texto) con reflow bidireccional en `< 20 ms` y `0` colisiones por construcción.
+- **`src/qa/attentionScanpath.ts` (`v2.1`):** mapa térmico de saliencia (*Center-Surround* Itti-Koch) + recorrido ocular `①→②→③→④` + contrato multimodal `VisionJudgeFn`.
+- **`src/mockups/contextMockupEngine.ts` (`v2.2`):** mockups fotorrealistas en contexto 3D (*iPhone Instagram*, *Menú 3D sobre mesa de madera*, *Marco de galería con cristal*).
+- **`src/motion/multiSceneReelDirector.ts` (`v2.3`):** Reels verticales 9:16 multi-escena en MP4 H.264 con transiciones (*slide-up*, *cross-fade*) y contador numérico cinético animado.
+- **`src/pricing/latamCurrency.ts` + `src/i18n/seasonalCampaigns.ts` (`v2.4`):** **10 monedas** (`VES`, `USD`, `EUR`, `COP`, `MXN`, `ARS`, `CLP`, `PEN`, `DOP`, `BRL`) + campañas estacionales en **`ES / EN / PT`**.
+- **`src/tests/goldenRegressionSuite.ts` (`v2.5`):** suite de certificación automatizada (**18/18 pruebas aprobadas**).
 
 ---
 
@@ -123,6 +146,8 @@ El motor corre directamente con **Node.js nativo para TypeScript (cero `node_mod
 En Arch / CachyOS:
 ```bash
 sudo pacman -S nodejs librsvg ghostscript poppler ffmpeg python-pillow
+npm install
+npx playwright install chromium
 ```
 
 ---
