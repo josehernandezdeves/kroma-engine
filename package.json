@@ -1,0 +1,23 @@
+{
+  "name": "kroma-render-core",
+  "version": "0.1.0",
+  "description": "Kroma Render Core (KRC) — Motor determinista de creación de material gráfico orquestado por IA",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "demo": "node src/demo.ts"
+  },
+  "keywords": [
+    "kroma",
+    "design-engine",
+    "oklch",
+    "apca",
+    "svg",
+    "pdf",
+    "deterministic-design"
+  ],
+  "license": "PROPRIETARY"
+}
