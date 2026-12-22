@@ -15,6 +15,7 @@ export * from "./layout/modularGrammar.ts";
 export * from "./layout/industryPacks.ts";
 export * from "./image/imagePipeline.ts";
 export * from "./layout/layoutSolver.ts";
+export * from "./layout/constraintSolver.ts";
 export * from "./layout/archetypes.ts";
 export * from "./layout/archetypesV3.ts";
 export * from "./layout/archetypesV4A.ts";
