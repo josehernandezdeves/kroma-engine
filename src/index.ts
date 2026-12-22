@@ -40,6 +40,7 @@ export * from "./layout/multiCategoryMenu.ts";
 export * from "./layout/catalogEngine.ts";
 export * from "./layout/expressiveArchetypes.ts";
 export * from "./motion/motionReelEngine.ts";
+export * from "./mockups/contextMockupEngine.ts";
 export * from "./print/prepPrintEngine.ts";
 export * from "./qa/visualQaCritic.ts";
 export * from "./qa/hybridVisualCritic.ts";
