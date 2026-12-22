@@ -79,7 +79,7 @@ export function auditAntiAiCliche(scene: SceneGraph): AntiClicheAudit {
     coloredCount++;
     const lch = hexToOklch(hex);
     if (lch.c > 0.22) highChromaNodes++;
-    if (bgLch.l < 0.24 && lch.c > 0.15 && lch.h >= 180 && lch.h <= 345) {
+    if (bgLch.l < 0.24 && lch.c > 0.13 && lch.h >= 180 && lch.h <= 345) {
       neonAccents++;
     }
   }

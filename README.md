@@ -1,4 +1,4 @@
-# Kroma Prisma Engine (`v1.5`)
+# Kroma Prisma Engine (`v2.5` Production Grade)
 
 > **Motor determinista de diseño gráfico, identidad de marca, preprensa CMYK y video vertical 9:16**, construido en TypeScript nativo (cero dependencias npm en runtime) y diseñado para que una IA **orqueste herramientas matemáticas verificables** en lugar de adivinar píxeles.
 
@@ -155,6 +155,36 @@ node src/demo-v14-expressive-motion.ts
 
 # v1.5 — Kroma Prisma OS: Brand Memory Graph + Grid 3×3 Curado + Caché SHA-256 (<1ms) + Telemetría
 node src/demo-v15-prisma-os.ts
+
+# v1.6 — Recorte Neural ONNX (@imgly/background-removal-node) + VFX Despill + Text-Behind-Subject & 3D Pop-Out
+node src/demo-v16-cutout-depth.ts
+
+# v1.7 — Backend Híbrido Playwright/Chromium + Gold/Copper Foil + Glassmorphism Real + Letterpress
+node src/demo-v17-chromium-finishes.ts
+
+# v1.8 — Gramática Modular + Códigos QR Vectoriales con Monograma + Packs por Rubro (Inmobiliaria, Salud, Moda)
+node src/demo-v18-industry-qr.ts
+
+# v1.9 — Re-Iluminación de Estudio Direccional + Color de Luz Configurable + Ingestor WhatsApp/CSV
+node src/demo-v19-relighting-data.ts
+
+# v2.0 — Constraint Auto-Layout Solver (Reflow Bidireccional tipo Figma en < 20ms)
+node src/demo-v20-constraint-solver.ts
+
+# v2.1 — Simulador de Atención Visual (Saliency Heatmap + Scanpath Ocular ①->②->③->④)
+node src/demo-v21-attention-scanpath.ts
+
+# v2.2 — Mockups Fotorrealistas en Contexto 3D (iPhone Instagram, Menú 3D en Mesa, Marco de Galería)
+node src/demo-v22-context-mockups.ts
+
+# v2.3 — Motion Graphics 2.0: Reels Multi-Escena 9:16 (3 Escenas + Transiciones + Contador Cinético)
+node src/demo-v23-motion-v2.ts
+
+# v2.4 + v2.5 — Multi-Moneda LatAm (10 monedas) + Multi-Idioma ES/EN/PT + Live JSON-Patch Protocol
+node src/demo-v24-v25-latam-production.ts
+
+# v2.5 — Golden Regression & Production Certification Suite (18 pruebas deterministas)
+node src/tests/goldenRegressionSuite.ts
 ```
 
 ---
