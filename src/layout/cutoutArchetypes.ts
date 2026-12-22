@@ -459,14 +459,15 @@ export function buildProductPopOutCardPoster(params: {
   const muted = ensureReadableForeground("#cfc8be", darkBg, 55).color;
   const gold = ensureReadableForeground(brand.palette.secondary, darkBg, 62).color;
 
-  // Escenario central donde el producto rompe el borde superior e inferior (Pop-Out!)
+  // Escenario central: el producto nace AL RAS del borde inferior de la tarjeta
+  // y rompe limpiamente el borde SUPERIOR (verdadero 3D Pop-Out sin tubos cortados en el aire)
   const cardX = safeZone.left + 32;
-  const cardY = 230;
+  const cardY = 250;
   const cardW = innerW - 64;
-  const cardH = 520;
+  const cardH = 510;
 
-  const maxSubW = Math.round(cardW * 0.88);
-  const maxSubH = Math.round(cardH * 1.18); // Sobresale 18% del marco!
+  const maxSubW = Math.round(cardW * 0.86);
+  const maxSubH = Math.round(cardH * 1.16); // Sobresale 16% por arriba del marco!
   let subW = maxSubW;
   let subH = Math.round(subW / cutout.aspectRatio);
   if (subH > maxSubH) {
@@ -474,7 +475,7 @@ export function buildProductPopOutCardPoster(params: {
     subW = Math.round(subH * cutout.aspectRatio);
   }
   const subX = Math.round(width / 2 - subW / 2);
-  const subY = cardY - Math.round((subH - cardH) * 0.55);
+  const subY = cardY + cardH - subH; // Base exactamente apoyada en el borde inferior del marco!
 
   const shPad = 0.12;
   const shW = Math.round(subW * (1 + shPad * 2));

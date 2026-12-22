@@ -19,5 +19,8 @@
     "pdf",
     "deterministic-design"
   ],
-  "license": "PROPRIETARY"
+  "license": "PROPRIETARY",
+  "dependencies": {
+    "@imgly/background-removal-node": "^1.4.5"
+  }
 }
