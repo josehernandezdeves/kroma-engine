@@ -39,6 +39,8 @@ export * from "./qa/visualQaCritic.ts";
 export * from "./qa/hybridVisualCritic.ts";
 export * from "./qa/twoTierRepair.ts";
 export * from "./compiler/svgCompiler.ts";
+export * from "./compiler/chromiumRenderer.ts";
+export * from "./layout/chromiumFinishArchetypes.ts";
 export * from "./compiler/exporter.ts";
 export * from "./tools/toolRegistry.ts";
 export * from "./os/brandMemoryGraph.ts";

@@ -108,6 +108,10 @@ export interface TextNode extends BaseNode {
   };
   /** Imagen local usada como relleno fotográfico dentro de letras monumentales (Knockout Text) */
   knockoutImageSrc?: string;
+  /** Acabado físico de imprenta renderizado por Chromium (v1.7) */
+  physicalFinish?: "foil_gold" | "foil_silver" | "foil_copper" | "letterpress";
+  /** Ejes de fuentes variables OpenType (ej. '"wght" 640, "opsz" 72') */
+  fontVariationSettings?: string;
 }
 
 export interface ShapeNode extends BaseNode {
@@ -127,6 +131,10 @@ export interface ShapeNode extends BaseNode {
   hardShadow?: { dx: number; dy: number; color: string };
   /** Atributo d para shape === "path" */
   pathData?: string;
+  /** Desenfoque óptico de fondo real (Glassmorphism editorial en Chromium v1.7) */
+  backdropBlurPx?: number;
+  /** Acabado físico metálico en bordes/formas (v1.7) */
+  physicalFinish?: "foil_gold" | "foil_silver" | "foil_copper" | "letterpress";
 }
 
 export interface ImageNode extends BaseNode {
