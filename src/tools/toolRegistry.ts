@@ -23,6 +23,11 @@ import {
   buildKnockoutEditorialPoster,
 } from "../layout/expressiveArchetypes.ts";
 import { exportMotionReel } from "../motion/motionReelEngine.ts";
+import { extractProductCutout } from "../image/cutoutEngine.ts";
+import {
+  buildProductPopOutCardPoster,
+  buildTextBehindSubjectPoster,
+} from "../layout/cutoutArchetypes.ts";
 import { exportPrintReadyPackage, runPrintPreflight } from "../print/prepPrintEngine.ts";
 import { compileSceneToLayeredSvg } from "../compiler/svgCompiler.ts";
 import { buildBcvStamp, formatMenuItemsBcv } from "../pricing/bcvPricing.ts";
@@ -192,6 +197,24 @@ export const KROMA_TOOL_CATALOG: KromaToolDescriptor[] = [
     deterministic: true,
     description: "Compila cualquier scene.json en un video MP4 H.264 9:16 animado (Reels / WhatsApp Status).",
   },
+  {
+    name: "extract_product_cutout",
+    domain: "render",
+    deterministic: true,
+    description: "Recorta sujeto/producto de foto de estudio con alpha matting, anti-halo y sombra física proyectada.",
+  },
+  {
+    name: "build_text_behind_subject_poster",
+    domain: "layout",
+    deterministic: true,
+    description: "Construye composición de profundidad 3D con tipografía monumental detrás del producto recortado.",
+  },
+  {
+    name: "build_product_popout_card_poster",
+    domain: "layout",
+    deterministic: true,
+    description: "Construye tarjeta e-commerce 3D Pop-Out donde el producto recortado rompe el marco geométrico.",
+  },
 ];
 
 export const kromaTools = {
@@ -236,4 +259,7 @@ export const kromaTools = {
   buildKnockoutEditorialPoster,
   buildCurvedSealArtisanalPoster,
   exportMotionReel,
+  extractProductCutout,
+  buildTextBehindSubjectPoster,
+  buildProductPopOutCardPoster,
 };

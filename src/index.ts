@@ -21,6 +21,8 @@ export * from "./layout/photoArchetypesV6.ts";
 export * from "./layout/photoArchetypesV7.ts";
 export * from "./image/assetLoader.ts";
 export * from "./image/photoIntelligence.ts";
+export * from "./image/cutoutEngine.ts";
+export * from "./layout/cutoutArchetypes.ts";
 export * from "./brand/paletteExtractor.ts";
 export * from "./brand/brandDnaBuilder.ts";
 export * from "./typography/fontVault.ts";
