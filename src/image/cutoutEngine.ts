@@ -60,22 +60,44 @@ export function extractProductCutout(input: CutoutInput): CutoutResult {
   }
 
   // Post-proceso quirúrgico sobre la máscara alfa neural:
-  // limpia polvo suelto, recorta al bbox óptico y sintetiza la sombra proyectada física.
+  // limpia polvo suelto, elimina color-spill del fondo original (VFX despill),
+  // recorta al bbox óptico y sintetiza la sombra proyectada física.
   const py = `
-import sys, json, math
+import sys, json, math, colorsys
 from collections import deque
 from PIL import Image, ImageFilter
 
 src_png = sys.argv[1]
-out_cutout = sys.argv[2]
-out_shadow = sys.argv[3]
-shadow_blur = float(sys.argv[4])
-shadow_op = float(sys.argv[5])
+orig_path = sys.argv[2]
+out_cutout = sys.argv[3]
+out_shadow = sys.argv[4]
+shadow_blur = float(sys.argv[5])
+shadow_op = float(sys.argv[6])
 
 im = Image.open(src_png).convert("RGBA")
 w, h = im.size
+orig_im = Image.open(orig_path).convert("RGB").resize((w, h), Image.Resampling.BILINEAR)
+opx = orig_im.load()
 r_ch, g_ch, b_ch, a_ch = im.split()
 apx = a_ch.load()
+
+# 0. Detectar color dominante del fondo original eliminado (donde alpha < 20)
+bg_rs, bg_gs, bg_bs = [], [], []
+step = max(2, min(w, h) // 48)
+for y in range(0, h, step):
+    for x in range(0, w, step):
+        if apx[x, y] < 20:
+            rr, gg, bb = opx[x, y]
+            bg_rs.append(rr); bg_gs.append(gg); bg_bs.append(bb)
+
+has_colored_bg = False
+bg_h = bg_s = 0.0
+if len(bg_rs) >= 12:
+    bg_rs.sort(); bg_gs.sort(); bg_bs.sort()
+    m = len(bg_rs) // 2
+    bg_h, bg_s, bg_v = colorsys.rgb_to_hsv(bg_rs[m]/255.0, bg_gs[m]/255.0, bg_bs[m]/255.0)
+    if bg_s > 0.36 and bg_v > 0.30:
+        has_colored_bg = True
 
 # 1. Eliminar polvo/islas diminutas desconectadas (< 1.5% del componente principal)
 vis = bytearray(w * h)
@@ -114,6 +136,24 @@ for y in range(h):
             apx[x, y] = 0
 
 im = Image.merge("RGBA", (r_ch, g_ch, b_ch, a_ch))
+
+# 1.5 VFX Color-Spill Removal: si el fondo original era un ciclorama saturado (ej. amarillo/verde),
+# desatura suavemente los reflejos contaminados del mismo tono sobre el producto, dejando luz neutra.
+if has_colored_bg:
+    ipx = im.load()
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = ipx[x, y]
+            if a < 14:
+                continue
+            ph, ps, pv = colorsys.rgb_to_hsv(r/255.0, g/255.0, b/255.0)
+            dh = min(abs(ph - bg_h), 1.0 - abs(ph - bg_h))
+            if dh < 0.095 and ps > 0.18:
+                # Fuerza proporcional a la cercanía al tono del fondo
+                strength = max(0.0, min(1.0, (0.095 - dh) / 0.095))
+                new_s = ps * (1.0 - 0.90 * strength)
+                nr, ng, nb = colorsys.hsv_to_rgb(ph, new_s, pv)
+                ipx[x, y] = (int(round(nr * 255)), int(round(ng * 255)), int(round(nb * 255)), a)
 
 # 2. Recortar al bounding box óptico real del sujeto
 bbox = a_ch.getbbox()
@@ -161,6 +201,7 @@ print(json.dumps({
       "-c",
       py,
       backend === "neural-onnx" ? rawNeuralPng : input.sourcePath,
+      input.sourcePath,
       input.outCutoutPngPath,
       input.outShadowPngPath,
       String(shadowBlur),
